@@ -2,8 +2,9 @@ apiVersion: batch/v1
 kind: Job
 metadata:
   name: db-check-job
-  annotations:
-    argocd.argoproj.io/sync-wave: "2"
+  labels:
+    annotations:
+      argocd.argoproj.io/sync-wave: "2"
 spec:
   backoffLimit: 2
   template:
