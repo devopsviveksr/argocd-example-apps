@@ -13,13 +13,15 @@ spec:
         - name: check
           image: busybox
           command:
-            - "sh"
-            - "-c"
-            - "echo 'Running DB migration to check $DB_HOST .....'; sleep 10; echo 'Done!'"
-           env:
-             - name: DB_HOST
-               valueFrom:
-                 configMapKeyRef:
-                    name: db-config
-                    key: db_host
-              
+            - sh
+            - -c
+            - |
+              echo "Running DB migration to check $DB_HOST ....."
+              sleep 10
+              echo "Done!"
+          env:
+            - name: DB_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: db-config
+                  key: db_host
