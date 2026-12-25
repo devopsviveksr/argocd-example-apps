@@ -6,15 +6,13 @@ metadata:
     argocd.argoproj.io/hook: PreSync
     argocd.argoproj.io/hook-delete-policy: BeforeHookCreation,HookSucceeded
 spec:
-  backoffLimit: 2
-  restartPolicy: Never
   template:
     spec:
+      restartPolicy: Never
       containers:
         - name: migration
           image: busybox
           command:
-          - "sh"
-          -  "-c"
-          -  "echo running db migration'; sleep 10s; echo'Done !'"
-      
+            - "sh"
+            - "-c"
+            - "echo 'Running DB migration'; sleep 10; echo 'Done!'"
