@@ -10,7 +10,7 @@ spec:
     spec:
       restartPolicy: Never
       containers:
-        - name: migration
+        - name: check
           image: busybox
           command:
             - "sh"
