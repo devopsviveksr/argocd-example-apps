@@ -4,7 +4,7 @@ metadata:
   name: db-config
   labels:
     app: guestbook
-  annotations:
+annotations:
     argocd.argoproj.io/sync-wave: "1"
 data:
   db_host: "mysql-service"
