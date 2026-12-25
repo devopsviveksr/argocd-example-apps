@@ -19,7 +19,7 @@ spec:
            env:
              - name: DB_HOST
                valueFrom:
-                 configMapKeyref:
+                 configMapKeyRef:
                     name: db-config
                     key: db_host
               
