@@ -18,3 +18,8 @@ spec:
             - "echo 'Running DB migration to check $DB_HOST .....'; sleep 10; echo 'Done!'"
         env:
           - name: DB_HOST
+            valueFrom:
+              configMapKeyref:
+                name: db-config
+                key: db_host
+              
